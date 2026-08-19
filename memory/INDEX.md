@@ -16,6 +16,7 @@
 | MEM-20260819-01 | 2026-08-19 | 子代理会话无提权能力：shell 与文件操作必须结构性分工 | general | active |
 | MEM-20260819-02 | 2026-08-19 | Windows 管道输出的 Python 脚本必须强制 UTF-8 stdout；文件一律 UTF-8 无 BOM | general | active |
 | MEM-20260819-04 | 2026-08-19 | DSH 技能目录热加载是 SKILL.md frontmatter 的即时验证手段 | general | active |
+| MEM-20260819-05 | 2026-08-19 | git -C 对非仓库目录会向上穿透到父仓库：查嵌套状态先 Test-Path .git | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
