@@ -1,0 +1,36 @@
+# harness-router 任务路由表 v1
+# 保持小：方向指针而非穷举。原子名见 ~/.agents/atoms/INDEX.md
+
+game-design:
+  memory-domains: [game-design, general]
+  skills: [game-concept-architect, game-design-proposal-writer, brainstorming]
+  exclusions: [ue5-engine-conventions, workspace-state]
+  execution-blueprint:
+    - stage: 概念
+      atoms: [pattern-recognition.lens-switch, reverse-reasoning.delight-moment]
+      checkpoint: true
+    - stage: 初稿
+      atoms-from: {direction: convergent, random: 2}
+      checkpoint: true
+    - stage: 攻击性检查
+      atoms: [pattern-recognition.extreme-simulation, hypothesis-testing.attack]  # 裁决3：extreme-simulation 基于模式识别（公式代入/实测数据极值识别），非 mental-simulation 想象预演
+      checkpoint: true
+    - stage: 减法收尾
+      atoms: [constraint-solving.subtraction, constraint-solving.whitespace]
+      checkpoint: true
+
+ue5-dev:
+  memory-domains: [ue5-dev, general]
+  skills: [ue5-cpp-style, ue5-cpp-compile, systematic-debugging]
+  exclusions: [design-methodology]
+  # 无 execution-blueprint：走 superpowers 流程技能编排
+
+game-analysis:
+  memory-domains: [game-design, general]
+  skills: [game-experience-analyzer, game-experience-density-optimizer]
+  exclusions: [ue5-engine-conventions]
+
+general:
+  memory-domains: [general]
+  skills: []
+  exclusions: []

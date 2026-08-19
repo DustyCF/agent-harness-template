@@ -1,0 +1,29 @@
+# 记忆库主索引
+
+> 检索入口（两级）：① grep 本文件表行（domains / 标题 / task-open——task-open 用表行锚定模式 `\| task-open \|`，避免误命中本图例行）② 未命中再 grep 各卡片 frontmatter 的 keywords 行（本表不含 keywords 列）。
+> 纪律：写卡、更新本索引、重建检索索引（retrieve.py --rebuild）、git commit 必须一条龙完成。
+> 卡片状态：active（生效）/ superseded-by:MEM-xxx（被取代）/ task-open（未关闭的检查点）。
+
+## judgment（判断标准——特定情境下的取舍）
+
+| id | 日期 | 标题 | domains | status |
+|---|---|---|---|---|
+
+## lessons（教训——什么做法错了、正确的是什么）
+
+| id | 日期 | 标题 | domains | status |
+|---|---|---|---|---|
+| MEM-20260819-01 | 2026-08-19 | 子代理会话无提权能力：shell 与文件操作必须结构性分工 | general | active |
+| MEM-20260819-02 | 2026-08-19 | Windows 管道输出的 Python 脚本必须强制 UTF-8 stdout；文件一律 UTF-8 无 BOM | general | active |
+| MEM-20260819-04 | 2026-08-19 | DSH 技能目录热加载是 SKILL.md frontmatter 的即时验证手段 | general | active |
+
+## decisions（决策记录——含 checkpoint 卡）
+
+| id | 日期 | 标题 | domains | status |
+|---|---|---|---|---|
+| MEM-20260819-03 | 2026-08-19 | Checkpoint：干跑中断点 @ 个人 harness v1 执行 | general | active |
+
+## preferences（协作偏好）
+
+| id | 日期 | 标题 | domains | status |
+|---|---|---|---|---|
