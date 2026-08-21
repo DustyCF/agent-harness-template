@@ -19,6 +19,7 @@
 | MEM-20260819-04 | 2026-08-19 | DSH 技能目录热加载是 SKILL.md frontmatter 的即时验证手段 | general | active |
 | MEM-20260819-05 | 2026-08-19 | git -C 对非仓库目录会向上穿透到父仓库：查嵌套状态先 Test-Path .git | general | active |
 | MEM-20260819-08 | 2026-08-19 | "给框架加能力"时先核对既有 authoring 模式，别默认发明新配置载体 | ue5-dev, general | active |
+| MEM-20260821-02 | 2026-08-21 | DSH 下编译 UE 5.8 的要点与 UHT 限制 | ue5-dev | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
@@ -27,8 +28,10 @@
 | MEM-20260819-03 | 2026-08-19 | Checkpoint：干跑中断点 @ 个人 harness v1 执行 | general | active |
 | MEM-20260819-06 | 2026-08-19 | Checkpoint：TBNS 设计定稿 + OpenSpec 提案待审批 | game-design, ue5-dev | task-open |
 | MEM-20260819-09 | 2026-08-19 | Checkpoint：TCS 回合制设计定稿 + 两 OpenSpec 提案待审批 | ue5-dev, game-design | task-open |
+| MEM-20260821-03 | 2026-08-21 | Checkpoint：TIS v1 已实现并编译通过 @ LAC 物品库存插件 | game-design, ue5-dev | task-open |
 
 ## preferences（协作偏好）
 
 | id | 日期 | 标题 | domains | status |
 |---|---|---|---|---|
+| MEM-20260821-01 | 2026-08-21 | Tirefly 家族 UE 插件的工程约定 | ue5-dev | active |
