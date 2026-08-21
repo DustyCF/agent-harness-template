@@ -21,7 +21,7 @@ game-design:
 
 ue5-dev:
   memory-domains: [ue5-dev, general]
-  skills: [ue5-cpp-style, ue5-cpp-compile, systematic-debugging]
+  skills: [ue5-development-workflow, ue5-cpp-style, ue5-cpp-compile, unrealsharp-agent-skill]
   exclusions: [design-methodology]
   # 无 execution-blueprint：走 superpowers 流程技能编排
 

@@ -1,6 +1,6 @@
 ---
 name: harness-retro
-description: 个人 harness 的经验沉淀出口。设计/分析任务产出交付物、失败后重试成功、用户纠正了 agent 判断、做出高影响决策、或长任务会话将尽时，必须主动提议使用：回顾会话起草记忆卡，经用户逐张门控后入库。任务结束时触发。
+description: 个人 harness 的经验沉淀出口。每次回答结束时由 AGENTS.md「回答后 TAH 判定」评估触发：设计/分析任务产出交付物、失败后重试成功、用户纠正了 agent 判断、做出高影响决策、或长任务会话将尽时，必须主动提议使用：回顾会话起草记忆卡，经用户逐张门控后入库。
 ---
 
 # Harness Retro：任务结束的经验沉淀
@@ -12,8 +12,11 @@ description: 个人 harness 的经验沉淀出口。设计/分析任务产出交
 - 做出不可逆或高影响的决策
 - 长任务会话将尽且存在未关闭 checkpoint（→ 产出新 checkpoint）
 
+> 触发评估由 AGENTS.md「回答后 TAH 判定」在每次回答结束时强制执行：命中任一条件即加载本技能并主动提议，无需用户显式声明"执行 TAH 检查"。提议后等待用户决定；草稿与入库仍走人工门控，绝不自动写卡。
+
 ## 跳过条件
 纯查询、格式微调、单文件小改动。跳过时不必说明。
+同一会话刚执行过 retro 且此后无新触发 → 不重复提议。
 
 ## 流程（六步，不得跳步）
 
@@ -34,17 +37,17 @@ description: 个人 harness 的经验沉淀出口。设计/分析任务产出交
 按 `references/gate-workflow.md` 执行：逐张呈现草稿，用户 [采纳 / 修改后采纳 / 丢弃]；用户可口述补充。未过门控的草稿一律丢弃。
 
 ### 5. 入库一条龙（仅采纳的卡）
-写卡片文件 → 更新 `C:\Users\TireflyPC\.agents\memory\INDEX.md` 对应表（追加一行）→
-`python C:\Users\TireflyPC\.agents\skills\harness-router\scripts\retrieve.py --rebuild` →
-`git -C C:\Users\TireflyPC\.agents add memory && git -C C:\Users\TireflyPC\.agents commit -m "memory: <卡片标题>"`（memory 由外层 TireflyAgentHarness 仓库跟踪，add 范围限定 memory，不裹挟其他改动）
-【裁决追加】本机无 `python` 命令；用 `E:\UV_Python\python\cpython-3.14.2-windows-x86_64-none\python.exe`（或 `uv run python`）运行上述命令。
+写卡片文件 → 更新 `~/.agents/memory/INDEX.md` 对应表（追加一行）→
+`python ~/.agents/skills/harness-router/scripts/retrieve.py --rebuild` →
+`git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: <卡片标题>"`（memory 由外层 TireflyAgentHarness 仓库跟踪，add 范围限定 memory，不裹挟其他改动；PowerShell 参数位 `~` 不展开时，先把 `~` 替换为 `$env:USERPROFILE` 得到本机绝对路径再执行）
+【裁决追加】Python 探测顺序：`python` → `uv run python` → 本机已知绝对路径。本机兜底为 `E:\UV_Python\python\cpython-3.14.2-windows-x86_64-none\python.exe`（机器特定，跨机部署时替换为新机器的实际路径）。
 四步必须连续完成，中断则回滚已完成步骤（删卡/还原 INDEX）后重来。
 入库前顺手 grep 校验：INDEX 中该 id 唯一。
 
 ### 6. 无卡收场
 确实没有值得沉淀的 → 明确说"本次无沉淀"并结束。这是纪律，不是失败。
-若步骤 2 已回写 effectiveness，单独提交该改动（git -C C:\Users\TireflyPC\.agents add memory && git -C C:\Users\TireflyPC\.agents commit -m "memory: effectiveness 回写"）。
+若步骤 2 已回写 effectiveness，单独提交该改动（git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: effectiveness 回写"；`~` 参数位处理同上）。
 
 ## 关闭 checkpoint
 任务完成时：将相关 task-open 卡 status 改为 active，正文追加"## 收束"一节写最终结论，走门控后提交。
-同步更新 `C:\Users\TireflyPC\.agents\memory\INDEX.md` 对应行的 status 列（避免幻影断点：router 靠 grep INDEX 找 task-open），并执行 `retrieve.py --rebuild`。
+同步更新 `~/.agents/memory/INDEX.md` 对应行的 status 列（避免幻影断点：router 靠 grep INDEX 找 task-open），并执行 `retrieve.py --rebuild`。

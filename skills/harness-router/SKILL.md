@@ -20,12 +20,12 @@ description: 个人 harness 的上下文组装入口。任何实质性任务开�
 - `~/.agents/memory/profile.md`（用户画像）
 
 ## 4. 记忆检索
-优先运行：`python C:\Users\TireflyPC\.agents\skills\harness-router\scripts\retrieve.py --query "<任务关键词>" --domains <路由表 domains> --top 5`（脚本路径用绝对路径，`~` 在 PowerShell 参数位不展开）
+优先运行：`python ~/.agents/skills/harness-router/scripts/retrieve.py --query "<任务关键词>" --domains <路由表 domains> --top 5`（跨平台可移植写法；PowerShell 参数位 `~` 不展开时，先把 `~` 替换为 `$env:USERPROFILE` 得到本机绝对路径再运行）
 - 成功 → 读取返回卡片的原文（路径在输出的 path 字段）
-- 退出码 2（索引缺失）→ 先执行 `--rebuild` 重建索引再查；重建也失败或无 Python 环境 → 降级两级 grep：① grep `C:\Users\TireflyPC\.agents\memory\INDEX.md` 表行（domains / 标题）② 再 grep 各卡片 frontmatter 的 keywords 行（`grep -l "keywords:.*<关键词>" C:\Users\TireflyPC\.agents\memory\*\*.md`，INDEX 表不含 keywords 列），读 top 3-5 张卡原文
+- 退出码 2（索引缺失）→ 先执行 `--rebuild` 重建索引再查；重建也失败或无 Python 环境 → 降级两级 grep：① grep `~/.agents/memory/INDEX.md` 表行（domains / 标题）② 再 grep 各卡片 frontmatter 的 keywords 行（`grep -l "keywords:.*<关键词>" ~/.agents/memory/*/*.md`，INDEX 表不含 keywords 列），读 top 3-5 张卡原文
 - 检索无结果 → 正常冷启动，不硬凑
 【裁决 1 追加】score 是相对排序不是绝对相关度：未命中时也可能输出 top-N 条 score 0.0 的卡。必须结合标题与 keywords 自行判断相关性，明显不相关的直接丢弃，不注入上下文。
-【裁决 2 追加】本机调用：无 `python` 命令时用 `E:\UV_Python\python\cpython-3.14.2-windows-x86_64-none\python.exe`（或 `uv run python`）运行上述脚本；两者都不可用才走 grep 降级。
+【裁决 2 追加】Python 探测顺序：`python` → `uv run python` → 本机已知绝对路径。本机兜底为 `E:\UV_Python\python\cpython-3.14.2-windows-x86_64-none\python.exe`（机器特定，跨机部署时替换为新机器的实际路径）；均不可用才走 grep 降级。
 
 ## 5. 未关闭检查点检查
 检索 INDEX.md 中 `task-open` 状态的卡（用表行锚定模式 `\| task-open \|`，避免误命中第 5 行图例文字）：若与本任务相关，先向用户呈现断点（定了什么/搁置什么/下一步），确认从断点恢复还是重新开始。
@@ -46,3 +46,4 @@ b) 派发干净 subagent 执行（无对话历史，只带上下文包 + 执行�
 
 ## 检查点纪律（执行期）
 execution-blueprint 中 checkpoint: true 的阶段完成时，立即产出 checkpoint 卡（按 harness-retro 的模板），走用户确认门后入库。
+长任务自由讨论中每约 5 轮实质交流检查一次 checkpoint 需求；每次回答结束时的自动自检见 AGENTS.md「回答后 TAH 判定」。
