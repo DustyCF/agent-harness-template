@@ -1,7 +1,7 @@
 ---
 id: MEM-YYYYMMDD-NN
 type: judgment | lesson | decision | preference
-domains: [game-design | ue5-dev | game-analysis | general]
+domains: [game-design | unreal-dev | game-analysis | general]
 task-context: <产生该条目的任务情境>
 date: YYYY-MM-DD
 status: active

@@ -22,8 +22,8 @@
 - 各机用户主目录下都存在 `~/.agents`，与主仓库（TireflyAgentHarness）保持同步（推荐 git clone/pull；网盘或手动拷贝亦可）。
 - 本文件内路径一律使用 `~` 相对写法（`~/.agents/...`），不写 `C:\Users\...`、`E:\...` 等本机绝对路径；`~` 在各机均指该机用户主目录。工具特定备份同理使用 `~/.claude/...`、`~/.codex/...`、`~/.copilot/...`。
 - 依赖：各机需安装 git；运行记忆检索脚本需 Python（探测顺序：`python` → `uv run python` → 本机已知绝对路径）。
-- 子模块技能（`TireflyAgentSkills_UE5`、`TireflyAgentSkills_GameDev`）clone 到 `~/.agents/skills/` 后，运行其 `InstallUserSkillLinks.bat` 在技能根建立 junction 链接，DSH 才能发现这些技能（链接本身不入库，各机分别建立）。
-- 机器特定差异（UE5 引擎安装位置、Python 安装位置等）不得写入本文件；如需记录，写入对应技能文件的本机裁决注释，跨机部署时替换为本机实际值。
+- 子模块技能（`TireflyAgentSkills_Unreal`、`TireflyAgentSkills_GameDev`）clone 到 `~/.agents/skills/` 后，运行其 `InstallUserSkillLinks.bat` 在技能根建立 junction 链接，DSH 才能发现这些技能（链接本身不入库，各机分别建立）。
+- 机器特定差异（Unreal 引擎安装位置、Python 安装位置等）不得写入本文件；如需记录，写入对应技能文件的本机裁决注释，跨机部署时替换为本机实际值。
 
 ## 用户级 Agent 资源
 
@@ -36,7 +36,7 @@
 - 任何任务开始时，agent 必须先检查是否有相关技能适用，再提出澄清问题、探索文件或采取行动；若某技能可能适用，先调用它再继续。
 - 流程类技能（如 brainstorming、systematic-debugging）优先于实现类技能；用户显式指令、`AGENTS.md`、`CLAUDE.md`、`GEMINI.md` 及直接请求优先于技能指令。
 - 设计、讨论或研究/预研阶段，先使用 Superpowers 工作流；进入计划/设计模式前，在可用时使用 brainstorming/设计工作流。
-- TDD 默认禁止：不使用 `test-driven-development` 技能（红绿重构/测试先行）。UE5 项目开发中绝对禁止；UE5 之外除非用户明确要求该特定任务使用 TDD。若某技能推荐 TDD 而本文件禁止，遵循本文件并跳过该技能。自动化测试仅在用户明确要求、或既有项目已要求对进行中变更做特定测试更新时添加。
+- TDD 默认禁止：不使用 `test-driven-development` 技能（红绿重构/测试先行）。Unreal 项目开发中绝对禁止；Unreal 之外除非用户明确要求该特定任务使用 TDD。若某技能推荐 TDD 而本文件禁止，遵循本文件并跳过该技能。自动化测试仅在用户明确要求、或既有项目已要求对进行中变更做特定测试更新时添加。
 - 验证偏好：优先编译/构建验证、定向人工检查与项目既有验证方法，而不是为满足某个技能而发明自动化测试套件。
 
 ## 协作纪律
@@ -52,13 +52,13 @@
 - `.idea`、`.vs`、`.vscode`、`.git`
 - `Binaries`、`Build`、`Intermediate`、`Saved`、`DerivedDataCache`（含插件子目录下的 `Binaries`/`Intermediate`）
 
-## UE5 开发
+## Unreal 开发
 
-- UE5 项目开发按 `ue5-development-workflow` 技能执行（默认禁 TDD、直接实现+编译验证、编辑器自动化不可用时标注人工验证点）。
-- UE5 C++ 文件创建/修改/审查/格式化前：用 `ue5-cpp-style` 技能（先 UE 惯例再 Tirefly 风格；反射宏正确；头文件可用 `#pragma region`，`.cpp` 保持扁平；Tab 缩进、UTF-8 无 BOM、LF 行尾）。
-- C++ 编译相关（引擎检测、UBT 路径、项目刷新、编译与失败排查）：用 `ue5-cpp-compile` 技能，不在此重复其命令模板，细节见技能。
+- Unreal 项目开发按 `unreal-development-workflow` 技能执行（默认禁 TDD、直接实现+编译验证、编辑器自动化不可用时标注人工验证点）。
+- Unreal C++ 文件创建/修改/审查/格式化前：用 `unreal-cpp-style` 技能（先 UE 惯例再 Tirefly 风格；反射宏正确；头文件可用 `#pragma region`，`.cpp` 保持扁平；Tab 缩进、UTF-8 无 BOM、LF 行尾）。
+- C++ 编译相关（引擎检测、UBT 路径、项目刷新、编译与失败排查）：用 `unreal-cpp-compile` 技能，不在此重复其命令模板，细节见技能。
 - 修改 UnrealSharp C# 前：用 `unrealsharp-agent-skill` 完成预检（确认 C++ API 对 UE 反射可见；只使用反射成员）；诊断按技能链路（反射声明 → UHT → Glue/BuildTool → `.csproj`）排查。
-- 技能路径基座：`~/.agents/skills/TireflyAgentSkills_UE5/skills/`。
+- 技能路径基座：`~/.agents/skills/TireflyAgentSkills_Unreal/skills/`。
 
 ## 代码与工程惯例
 
@@ -100,6 +100,6 @@
   - 命中任一触发：加载 `harness-retro` 并主动提议；草稿卡与记忆写入仍走人工门控——绝不自动写卡。
   - 未命中：静默跳过。绝不等待用户显式请求 harness 检查。
 - 任务满足 `harness-retro` 触发条件时，agent 必须提议运行 `harness-retro`（按上述回答后判定）；由用户决定是否继续——这绝不依赖用户显式声明。
-- 对话中途任务类型切换时（如从游戏设计讨论切换到 UE5 开发），agent 必须为新任务类型重新运行 `harness-router`。
+- 对话中途任务类型切换时（如从游戏设计讨论切换到 Unreal 开发），agent 必须为新任务类型重新运行 `harness-router`。
 - 长任务中 agent 必须遵循检查点纪律：在执行蓝图每个 `checkpoint: true` 阶段边界产出检查点卡，或自由讨论中约每 5 轮实质交流产出（作为上述回答后 TAH 判定的一部分检查）。
 - `~/.agents/memory/` 下的记忆卡只能通过 `harness-retro` 门控流程写入。绝不自动写卡，绝不删除；用 supersede 取代。

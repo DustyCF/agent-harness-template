@@ -1,7 +1,7 @@
 ---
 id: MEM-YYYYMMDD-NN
 type: decision
-domains: [game-design | ue5-dev | game-analysis | general]
+domains: [game-design | unreal-dev | game-analysis | general]
 task-context: <所属任务>
 date: YYYY-MM-DD
 status: task-open

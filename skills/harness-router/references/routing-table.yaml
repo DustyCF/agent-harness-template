@@ -4,7 +4,7 @@
 game-design:
   memory-domains: [game-design, general]
   skills: [game-concept-architect, game-design-proposal-writer, brainstorming]
-  exclusions: [ue5-engine-conventions, workspace-state]
+  exclusions: [unreal-engine-conventions, workspace-state]
   execution-blueprint:
     - stage: 概念
       atoms: [pattern-recognition.lens-switch, reverse-reasoning.delight-moment]
@@ -19,16 +19,16 @@ game-design:
       atoms: [constraint-solving.subtraction, constraint-solving.whitespace]
       checkpoint: true
 
-ue5-dev:
-  memory-domains: [ue5-dev, general]
-  skills: [ue5-development-workflow, ue5-cpp-style, ue5-cpp-compile, unrealsharp-agent-skill]
+unreal-dev:
+  memory-domains: [unreal-dev, general]
+  skills: [unreal-development-workflow, unreal-cpp-style, unreal-cpp-compile, unrealsharp-agent-skill]
   exclusions: [design-methodology]
   # 无 execution-blueprint：走 superpowers 流程技能编排
 
 game-analysis:
   memory-domains: [game-design, general]
   skills: [game-experience-analyzer, game-experience-density-optimizer]
-  exclusions: [ue5-engine-conventions]
+  exclusions: [unreal-engine-conventions]
 
 general:
   memory-domains: [general]

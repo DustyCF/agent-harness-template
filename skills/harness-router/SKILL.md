@@ -8,7 +8,7 @@ description: 个人 harness 的上下文组装入口。任何实质性任务开�
 按以下七步执行，不得跳步。依据与本流程冲突时，先向用户呈现冲突再继续。
 
 ## 1. 任务分型
-从用户消息判定：game-design / ue5-dev / game-analysis / general。
+从用户消息判定：game-design / unreal-dev / game-analysis / general。
 分不清 → general 兜底，并向用户说明分型依据（一句话）。用户纠正分型时，记下纠正信号（retro 素材）。
 
 ## 2. 查路由表
