@@ -20,6 +20,8 @@
 | MEM-20260819-05 | 2026-08-19 | git -C 对非仓库目录会向上穿透到父仓库：查嵌套状态先 Test-Path .git | general | active |
 | MEM-20260819-08 | 2026-08-19 | "给框架加能力"时先核对既有 authoring 模式，别默认发明新配置载体 | unreal-dev, general | active |
 | MEM-20260821-02 | 2026-08-21 | DSH 下编译 UE 5.8 的要点与 UHT 限制 | unreal-dev | active |
+| MEM-20260821-04 | 2026-08-21 | 改名时区分"泛指术语"与"版本事实"，禁止全局 sed | general | active |
+| MEM-20260821-05 | 2026-08-21 | 技能改名三件套：git mv 保历史 + junction 名=技能名=frontmatter name 三处一致 | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
