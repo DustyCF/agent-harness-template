@@ -23,6 +23,7 @@
 | id | 日期 | 标题 | domains | status |
 |---|---|---|---|---|
 | MEM-20260819-03 | 2026-08-19 | Checkpoint：干跑中断点 @ 个人 harness v1 执行 | general | active |
+| MEM-20260819-06 | 2026-08-19 | Checkpoint：TBNS 设计定稿 + OpenSpec 提案待审批 | game-design, ue5-dev | task-open |
 
 ## preferences（协作偏好）
 
