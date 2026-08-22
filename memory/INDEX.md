@@ -22,6 +22,9 @@
 | MEM-20260821-02 | 2026-08-21 | DSH 下编译 UE 5.8 的要点与 UHT 限制 | unreal-dev | active |
 | MEM-20260821-04 | 2026-08-21 | 改名时区分"泛指术语"与"版本事实"，禁止全局 sed | general | active |
 | MEM-20260821-05 | 2026-08-21 | 技能改名三件套：git mv 保历史 + junction 名=技能名=frontmatter name 三处一致 | general | active |
+| MEM-20260823-01 | 2026-08-23 | Windows 动态保留端口段会让代理端口绑定失败：netstat 看不见、报 WSAEACCES | general | active |
+| MEM-20260823-02 | 2026-08-23 | Clash Verge Rev 端口以 GUI 状态为权威：改 verge.yaml 无效，运行期可用命名管道 API 改端口 | general | active |
+| MEM-20260823-03 | 2026-08-23 | git 全局 http.proxy 残留旧端口会静默断掉推送：排查 git push 失败先查代理配置 | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
