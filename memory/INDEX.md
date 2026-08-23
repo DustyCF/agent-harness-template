@@ -25,6 +25,7 @@
 | MEM-20260823-01 | 2026-08-23 | Windows 动态保留端口段会让代理端口绑定失败：netstat 看不见、报 WSAEACCES | general | active |
 | MEM-20260823-02 | 2026-08-23 | Clash Verge Rev 端口以 GUI 状态为权威：改 verge.yaml 无效，运行期可用命名管道 API 改端口 | general | active |
 | MEM-20260823-03 | 2026-08-23 | git 全局 http.proxy 残留旧端口会静默断掉推送：排查 git push 失败先查代理配置 | general | active |
+| MEM-20260823-04 | 2026-08-23 | UnrealSharp 热重载触发条件与插件 Glue 清理开关（SkipGlueGeneration） | unreal-dev | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
