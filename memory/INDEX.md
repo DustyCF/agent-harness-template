@@ -9,6 +9,7 @@
 | id | 日期 | 标题 | domains | status |
 |---|---|---|---|---|
 | MEM-20260819-07 | 2026-08-19 | 框架加"领域能力"（如回合制）的取舍标尺：机制原生、配置内聚、本体论不进核心 | unreal-dev, game-design | active |
+| MEM-20260824-01 | 2026-08-24 | DSH 客户端没有 __DSH_MODULES__ 全局；模块系统是 cordis 服务 ctx.modules | general | active |
 
 ## lessons（教训——什么做法错了、正确的是什么）
 
@@ -26,6 +27,7 @@
 | MEM-20260823-02 | 2026-08-23 | Clash Verge Rev 端口以 GUI 状态为权威：改 verge.yaml 无效，运行期可用命名管道 API 改端口 | general | active |
 | MEM-20260823-03 | 2026-08-23 | git 全局 http.proxy 残留旧端口会静默断掉推送：排查 git push 失败先查代理配置 | general | active |
 | MEM-20260823-04 | 2026-08-23 | UnrealSharp 热重载触发条件与插件 Glue 清理开关（SkipGlueGeneration） | unreal-dev | active |
+| MEM-20260824-02 | 2026-08-24 | DSH 插件排查/打补丁操作要点：lib 产物 + 热加载 + 更新覆盖 | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
