@@ -11,6 +11,7 @@
 - `~/.agents/AGENTS.md`（即本文件）是唯一规范的用户级 Agent 指令来源。
 - `~/.agents/skills` 下的用户级 AgentSkill 资源是唯一规范的用户级技能资源。
 - 工具特定文件（如 `~/.claude/CLAUDE.md`、`~/.codex/AGENTS.md`、`~/.copilot/instructions/*.md`）仅为兼容性占位或备份。
+- 各工具的用户级技能目录（如 `~/.claude/skills`、`~/.config/opencode/skills`、`~/.codex/skills`）不再维护用户技能副本；需要工具原生加载技能时，配置技能根指向 `~/.agents/skills`（如 OpenCode 的 `skills.paths`）或建立 junction 链接，不得复制技能内容。
 - 协作规则需要变更时，先更新本文件。若工具特定备份仍需等价规则，仅同步简短指针或兼容性说明。
 - 除非用户明确决定停止使用工具特定冗余，否则不要删除备份指令文件。
 - 遇事不决查唯一规范：不确定适用哪条用户级规则时，读本文件并遵循之。
