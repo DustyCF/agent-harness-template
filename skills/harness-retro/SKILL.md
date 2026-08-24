@@ -1,6 +1,6 @@
 ---
 name: harness-retro
-description: 个人 harness 的经验沉淀出口。每次回答结束时由 AGENTS.md「回答后 TAH 判定」评估触发：设计/分析任务产出交付物、失败后重试成功、用户纠正了 agent 判断、做出高影响决策、或长任务会话将尽时，必须主动提议使用：回顾会话起草记忆卡，经用户逐张门控后入库。
+description: 用户级 harness 的经验沉淀出口。每次回答结束时由 AGENTS.md「回答后 TAH 判定」评估触发：设计/分析任务产出交付物、失败后重试成功、用户纠正了 agent 判断、做出高影响决策、或长任务会话将尽时，必须主动提议使用：回顾会话起草记忆卡，经用户逐张门控后入库。
 ---
 
 # Harness Retro：任务结束的经验沉淀
@@ -39,8 +39,8 @@ description: 个人 harness 的经验沉淀出口。每次回答结束时由 AGE
 ### 5. 入库一条龙（仅采纳的卡）
 写卡片文件 → 更新 `~/.agents/memory/INDEX.md` 对应表（追加一行）→
 `python ~/.agents/skills/harness-router/scripts/retrieve.py --rebuild` →
-`git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: <卡片标题>"`（memory 由外层 TireflyAgentHarness 仓库跟踪，add 范围限定 memory，不裹挟其他改动；PowerShell 参数位 `~` 不展开时，先把 `~` 替换为 `$env:USERPROFILE` 得到本机绝对路径再执行）
-【裁决追加】Python 探测顺序：`python` → `uv run python` → 本机已知绝对路径。本机兜底为 `E:\UV_Python\python\cpython-3.14.2-windows-x86_64-none\python.exe`（机器特定，跨机部署时替换为新机器的实际路径）。
+`git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: <卡片标题>"`（memory 由外层仓库跟踪，add 范围限定 memory，不裹挟其他改动；PowerShell 参数位 `~` 不展开时，先把 `~` 替换为 `$env:USERPROFILE` 得到本机绝对路径再执行）
+【裁决追加】Python 探测顺序：`python` → `uv run python` → 本机已知绝对路径。本机兜底路径在对应技能文件的本机裁决注释中维护（跨机部署时替换为新机器的实际路径）。
 四步必须连续完成，中断则回滚已完成步骤（删卡/还原 INDEX）后重来。
 入库前顺手 grep 校验：INDEX 中该 id 唯一。
 

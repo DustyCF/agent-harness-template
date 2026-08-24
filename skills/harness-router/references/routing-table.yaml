@@ -1,10 +1,12 @@
-# harness-router 任务路由表 v1
+# harness-router 任务路由表 v1（模板）
 # 保持小：方向指针而非穷举。原子名见 ~/.agents/atoms/INDEX.md
+# 使用说明：domains 与 skills 按你的任务类型与技能库改写；atoms 来自本仓库 atoms/ 索引。
 
+# 示例：游戏设计域（保留 execution-blueprint 示例，atoms 均为本仓库自带）
 game-design:
   memory-domains: [game-design, general]
-  skills: [game-concept-architect, game-design-proposal-writer, brainstorming]
-  exclusions: [unreal-engine-conventions, workspace-state]
+  skills: [<你的设计类技能，如 brainstorming>]
+  exclusions: [<你的排除项>]
   execution-blueprint:
     - stage: 概念
       atoms: [pattern-recognition.lens-switch, reverse-reasoning.delight-moment]
@@ -19,17 +21,20 @@ game-design:
       atoms: [constraint-solving.subtraction, constraint-solving.whitespace]
       checkpoint: true
 
-unreal-dev:
-  memory-domains: [unreal-dev, general]
-  skills: [unreal-development-workflow, unreal-cpp-style, unreal-cpp-compile, unrealsharp-agent-skill]
+# 示例：领域开发域（你的引擎/语言开发任务）
+domain-dev:
+  memory-domains: [domain-dev, general]
+  skills: [<你的开发类技能>]
   exclusions: [design-methodology]
   # 无 execution-blueprint：走 superpowers 流程技能编排
 
-game-analysis:
-  memory-domains: [game-design, general]
-  skills: [game-experience-analyzer, game-experience-density-optimizer]
-  exclusions: [unreal-engine-conventions]
+# 示例：分析域
+domain-analysis:
+  memory-domains: [domain-analysis, general]
+  skills: [<你的分析类技能>]
+  exclusions: [<你的排除项>]
 
+# 兜底：通用域
 general:
   memory-domains: [general]
   skills: []
