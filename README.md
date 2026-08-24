@@ -2,7 +2,7 @@
 
 用户级 Agent Harness 模板：让 AI 不再每次从迷宫入口出发。
 
-基于千水《为什么游戏设计师需要搭建自己的 harness》的思想搭建的用户级 harness 模板，部署于 `~/.agents/`，跨项目、跨工具生效。**公开模板**：不含任何个人记忆与个人配置，克隆后按你的习惯填充即可。
+基于千水《为什么游戏设计师需要搭建自己的 harness》（[原博客](https://indienova.com/u/1000water/blogread/38843) · [原视频](https://www.bilibili.com/video/BV16Xbm6VEzd/?share_source=copy_web&vd_source=b44f7feaca55d7f5e88214d7f8a829d6) · [作者 Steam 页](https://store.steampowered.com/curator/37765503)）的思想搭建的用户级 harness 模板，部署于 `~/.agents/`，跨项目、跨工具生效。**公开模板**：不含任何个人记忆与个人配置，克隆后按你的习惯填充即可。
 
 ## 结构
 
@@ -44,5 +44,6 @@
 
 ## 鸣谢
 
-- 千水《为什么游戏设计师需要搭建自己的 harness》—— 本 harness 的设计思想来源
+- 千水《为什么游戏设计师需要搭建自己的 harness》—— 本 harness 的设计思想来源（[原博客](https://indienova.com/u/1000water/blogread/38843) · [原视频](https://www.bilibili.com/video/BV16Xbm6VEzd/?share_source=copy_web&vd_source=b44f7feaca55d7f5e88214d7f8a829d6) · [作者 Steam 页](https://store.steampowered.com/curator/37765503)）
+- OpenSpec —— 项目契约层：新能力/破坏性变更先提案后实现（https://github.com/Fission-AI/OpenSpec）
 - Superpowers 工作流 —— 流程类技能与技能优先纪律的参考
