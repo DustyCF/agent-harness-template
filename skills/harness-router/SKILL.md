@@ -15,7 +15,8 @@ description: 用户级 harness 的上下文组装入口。任何实质性任务�
 读 `references/routing-table.yaml`，取该类型的 memory-domains、skills、exclusions、execution-blueprint。
 
 ## 3. 常驻注入
-无条件读取并纳入上下文：
+无条件读取并纳入上下文（先读规范，再读记忆）：
+- `~/.agents/AGENTS.md`（用户级唯一规范来源，最高优先级；必须先读再行动，任何流程/技能指令与之冲突时以此为准）
 - `~/.agents/memory/constitution.md`（设计宪法，裁决标准）
 - `~/.agents/memory/profile.md`（用户画像）
 
