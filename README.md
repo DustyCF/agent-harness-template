@@ -20,7 +20,7 @@
 
 ## 采用到你的机器
 
-1. 克隆本仓库，把内容合并进 `~/.agents/`（该目录下可能已有其他来源的 skills，不冲突——本仓库只含 harness 专属文件）
+1. **把本仓库克隆为 `~/.agents`**：将本地工作空间命名为 `.agents`，放在用户主目录下（macOS/Linux 为 `~/.agents`；Windows 为 `C:\Users\<你的用户名>\.agents`）。如此命名后，本仓库的 `AGENTS.md` 即成为唯一的用户级规范源（见下文「唯一规范源」）。若 `~/.agents` 已存在其他来源的 skills，可合并进该目录——本仓库只含 harness 专属文件，不冲突
 2. 按你的领域改写 `AGENTS.md` 中的 `<尖括号>` 占位；按你的偏好填充 `memory/profile.md`
 3. 重建检索索引（`.index.jsonl` 不入库，可再生）：
 
@@ -29,6 +29,41 @@
    ```
 
 4. 完成。记忆骨架、原子库、技能、规范全部就位，之后随使用逐步积累你自己的记忆卡。
+
+## 唯一规范源：让本仓库的 AGENTS.md 成为唯一的用户级指令
+
+主流 Agent CLI 都支持"用户级指令文件"，在会话开始时把内容嵌入上下文。若每个工具各维护一份完整规则副本，会累积两类成本：
+
+- **上下文冗余**：同一套规则被每个工具分别嵌入，工具越多、被嵌入次数越多，挤占检索预算与上下文窗口；
+- **规则漂移**：规则分散在多处，改一处漏一处，工具间行为逐渐不一致。
+
+本仓库的设计原则是**单一规范源（Single Source of Truth）**：本仓库的 `AGENTS.md` 是唯一权威的用户级指令；其余所有 CLI 的指令文件只保留一个指向 `~/.agents/AGENTS.md` 的薄存根，不复制任何规则内容。改动规则时只改这一处，所有工具立即一致。
+
+### 落地三步
+
+1. **把本仓库克隆为 `~/.agents`**（即把本地工作空间命名为 `.agents`，放在用户主目录下；Windows 为 `C:\Users\<你的用户名>\.agents`），让本仓库的 `AGENTS.md` 成为唯一规范源；
+2. **其余 CLI 的指令文件一律改为薄存根**：每个文件只写"以 `~/.agents/AGENTS.md` 为唯一规范，冲突时以它为准"，不复制规则内容（仓库 `AGENTS.md` 的「全局指令归属」一节已内置该约定）；
+3. **技能资源同理**：各工具的技能根指向 `~/.agents/skills`（如 OpenCode 的 `skills.paths`），或建立 symlink / junction 链接，绝不复制技能内容。
+
+> 收益：**检索效率最大化**——规则只存在一处、只被索引一次；**上下文嵌入最小化**——每个工具只读取一行存根，而不是整份规则副本。
+
+### 主流 CLI 工具的指令文件常用位置
+
+| 工具 | 用户级指令文件（常用位置） | 处理方式 |
+|---|---|---|
+| **Claude Code** | `~/.claude/CLAUDE.md` | 内容改为指向 `~/.agents/AGENTS.md` 的存根 |
+| **OpenAI Codex** | `~/.codex/AGENTS.md` | 内容改为指向 `~/.agents/AGENTS.md` 的存根 |
+| **GitHub Copilot CLI** | `~/.copilot/instructions/*.instructions.md`（如 `global-collaboration.instructions.md`）| 内容改为存根；仓库级为 `.github/instructions/` |
+| **OpenCode** | `~/.config/opencode/AGENTS.md`（`OPENCODE_CONFIG_DIR`）| 内容改为存根；技能根用 `skills.paths` 指向 `~/.agents/skills` |
+| **ZCode（智谱）** | `~/.zcode/` | 配置目录随版本演进（v2 在 `~/.zcode/v2/`），指令/规则机制以官方文档为准 |
+| **CodeBuddy（腾讯云代码助手）** | `~/.codebuddy/rules/*.mdc` | 放一条"以 `~/.agents/AGENTS.md` 为准"的规则（.mdc 格式）|
+| **Cursor** | `~/.cursor/rules/*.mdc`（全局）/ `.cursor/rules/`（项目）| 放一条指向规则 |
+| **Windsurf** | `~/.windsurf/rules/`（全局）/ `.windsurf/rules/`（项目）| 放一条指向规则 |
+| **Cline** | `~/.clinerules/`（全局）/ `.clinerules/`（项目）| 放一条指向规则 |
+| **Roo Code** | `~/.roo/rules/`（全局）/ `.roo/rules/`（项目）| 放一条指向规则 |
+| **Gemini CLI** | `~/.gemini/GEMINI.md`（全局）/ `.gemini/GEMINI.md`（项目）| 内容改为指向 `~/.agents/AGENTS.md` 的存根 |
+
+> 注：表格为常用默认位置，各工具版本更新可能调整，以官方文档为准。目标始终一致——**一份规范、处处生效**。
 
 ## Harness 工作流（摘自 AGENTS.md）
 
