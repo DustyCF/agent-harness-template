@@ -1,12 +1,13 @@
-# harness-router 任务路由表 v1（模板）
+# harness-router 任务路由表 v2（本机：UE 5.7 + UnrealSharp + MOBA_Demo）
 # 保持小：方向指针而非穷举。原子名见 ~/.agents/atoms/INDEX.md
-# 使用说明：domains 与 skills 按你的任务类型与技能库改写；atoms 来自本仓库 atoms/ 索引。
+# domains 词表固定为：moba-design / ue-dev / tech-analysis / general —— 写记忆卡时照此填，不另造词。
+# subagents 是本机扩展字段：该类任务优先派给哪些子 agent（本机已注册 code-scout / cpp-sharp / openspec-writer / search-scout）。
 
-# 示例：游戏设计域（保留 execution-blueprint 示例，atoms 均为本仓库自带）
-game-design:
-  memory-domains: [game-design, general]
-  skills: [<你的设计类技能，如 brainstorming>]
-  exclusions: [<你的排除项>]
+moba-design:
+  memory-domains: [moba-design, general]
+  skills: []                       # 本机暂无设计类技能；写了再填
+  exclusions: [ue-dev-implementation]   # 设计阶段不落 C++ 实现
+  subagents: [search-scout]        # 需要参考同类作品 / Lyra 之类资料时
   execution-blueprint:
     - stage: 概念
       atoms: [pattern-recognition.lens-switch, reverse-reasoning.delight-moment]
@@ -15,26 +16,26 @@ game-design:
       atoms-from: {direction: convergent, random: 2}
       checkpoint: true
     - stage: 攻击性检查
-      atoms: [pattern-recognition.extreme-simulation, hypothesis-testing.attack]  # 裁决3：extreme-simulation 基于模式识别（公式代入/实测数据极值识别），非 mental-simulation 想象预演
+      atoms: [pattern-recognition.extreme-simulation, hypothesis-testing.attack]  # extreme-simulation 基于模式识别（公式代入/实测数据极值），非 mental-simulation 想象预演
       checkpoint: true
     - stage: 减法收尾
       atoms: [constraint-solving.subtraction, constraint-solving.whitespace]
       checkpoint: true
 
-# 示例：领域开发域（你的引擎/语言开发任务）
-domain-dev:
-  memory-domains: [domain-dev, general]
-  skills: [<你的开发类技能>]
+ue-dev:
+  memory-domains: [ue-dev, general]
+  skills: []
   exclusions: [design-methodology]
-  # 无 execution-blueprint：走 superpowers 流程技能编排
+  subagents: [cpp-sharp, code-scout]   # 写码派 cpp-sharp；先查现有实现派 code-scout
+  # 无 execution-blueprint：按「改代码 → 编译 → 定向验证」走，编译命令见项目级 AGENTS.md
+  # 属新能力 / 破坏性变更时：先 openspec-propose，评审通过再 openspec-apply-change
 
-# 示例：分析域
-domain-analysis:
-  memory-domains: [domain-analysis, general]
-  skills: [<你的分析类技能>]
-  exclusions: [<你的排除项>]
+tech-analysis:
+  memory-domains: [tech-analysis, general]
+  skills: []
+  exclusions: [design-methodology]
+  subagents: [code-scout, search-scout]   # 对内追源码派 code-scout，对外查资料派 search-scout
 
-# 兜底：通用域
 general:
   memory-domains: [general]
   skills: []

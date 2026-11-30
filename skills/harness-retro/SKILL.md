@@ -37,16 +37,21 @@ description: 用户级 harness 的经验沉淀出口。每次回答结束时由 
 按 `references/gate-workflow.md` 执行：逐张呈现草稿，用户 [采纳 / 修改后采纳 / 丢弃]；用户可口述补充。未过门控的草稿一律丢弃。
 
 ### 5. 入库一条龙（仅采纳的卡）
-写卡片文件 → 更新 `~/.agents/memory/INDEX.md` 对应表（追加一行）→
-`python ~/.agents/skills/harness-router/scripts/retrieve.py --rebuild` →
-`git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: <卡片标题>"`（memory 由外层仓库跟踪，add 范围限定 memory，不裹挟其他改动；PowerShell 参数位 `~` 不展开时，先把 `~` 替换为 `$env:USERPROFILE` 得到本机绝对路径再执行）
+写卡片文件 → 更新 `~/.agents/memory/INDEX.md` 对应表（追加一行）→ 重建检索索引 → `git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: <卡片标题>"`（memory 由外层仓库跟踪，add 范围限定 memory，不裹挟其他改动）。
+【PowerShell 注意】`~` 在 PowerShell 的参数位不会展开，会被原样传给程序并报 path not found。PowerShell 里一律写绝对路径，本机照抄这三条：
+
+```powershell
+python "$env:USERPROFILE\.agents\skills\harness-router\scripts\retrieve.py" --rebuild
+git -C "$env:USERPROFILE\.agents" add memory
+git -C "$env:USERPROFILE\.agents" commit -m "memory: <卡片标题>"
+```
 【裁决追加】Python 探测顺序：`python` → `uv run python` → 本机已知绝对路径。本机兜底路径在对应技能文件的本机裁决注释中维护（跨机部署时替换为新机器的实际路径）。
 四步必须连续完成，中断则回滚已完成步骤（删卡/还原 INDEX）后重来。
 入库前顺手 grep 校验：INDEX 中该 id 唯一。
 
 ### 6. 无卡收场
 确实没有值得沉淀的 → 明确说"本次无沉淀"并结束。这是纪律，不是失败。
-若步骤 2 已回写 effectiveness，单独提交该改动（git -C ~/.agents add memory && git -C ~/.agents commit -m "memory: effectiveness 回写"；`~` 参数位处理同上）。
+若步骤 2 已回写 effectiveness，单独提交该改动（`git -C "$env:USERPROFILE\.agents" add memory` 后 `commit -m "memory: effectiveness 回写"`，路径写法见步骤 5 的 PowerShell 注意）。
 
 ## 关闭 checkpoint
 任务完成时：将相关 task-open 卡 status 改为 active，正文追加"## 收束"一节写最终结论，走门控后提交。

@@ -12,7 +12,7 @@ description: 用户级 harness 的上下文组装入口。任何实质性任务�
 分不清 → general 兜底，并向用户说明分型依据（一句话）。用户纠正分型时，记下纠正信号（retro 素材）。
 
 ## 2. 查路由表
-读 `references/routing-table.yaml`，取该类型的 memory-domains、skills、exclusions、execution-blueprint。
+读 `references/routing-table.yaml`，取该类型的 memory-domains、skills、exclusions、subagents、execution-blueprint（`subagents` 为本机扩展字段：该类任务优先派给哪些子 agent）。
 
 ## 3. 常驻注入
 无条件读取并纳入上下文（先读规范，再读记忆）：
@@ -21,7 +21,7 @@ description: 用户级 harness 的上下文组装入口。任何实质性任务�
 - `~/.agents/memory/profile.md`（用户画像）
 
 ## 4. 记忆检索
-优先运行：`python ~/.agents/skills/harness-router/scripts/retrieve.py --query "<任务关键词>" --domains <路由表 domains> --top 5`（跨平台可移植写法；PowerShell 参数位 `~` 不展开时，先把 `~` 替换为 `$env:USERPROFILE` 得到本机绝对路径再运行）
+优先运行：`python ~/.agents/skills/harness-router/scripts/retrieve.py --query "<任务关键词>" --domains <路由表 domains> --top 5`（PowerShell 里 `~` 在参数位不展开，别直接照抄；改用 `python "$env:USERPROFILE\.agents\skills\harness-router\scripts\retrieve.py" ...`）
 - 成功 → 读取返回卡片的原文（路径在输出的 path 字段）
 - 退出码 2（索引缺失）→ 先执行 `--rebuild` 重建索引再查；重建也失败或无 Python 环境 → 降级两级 grep：① grep `~/.agents/memory/INDEX.md` 表行（domains / 标题）② 再 grep 各卡片 frontmatter 的 keywords 行（`grep -l "keywords:.*<关键词>" ~/.agents/memory/*/*.md`，INDEX 表不含 keywords 列），读 top 3-5 张卡原文
 - 检索无结果 → 正常冷启动，不硬凑
