@@ -6,7 +6,8 @@ task-context: 分析 Lyra（UE5.7 LyraStarterGame）的投射物系统，产出 
 date: 2026-11-30
 status: active
 keywords: Lyra, 投射物, 子弹, 手雷, projectile, hitscan, 射线命中, grenade, ProjectileMovement, LyraDamageExecution, RangedWeapon, 伤害计算
-effectiveness: []
+effectiveness:
+  - {date: 2026-11-30, task: GE 组件选型文档, verdict: unused, note: 分析 GE 组件时被路由命中但与投射物无关，未使用}
 ---
 
 # Lyra 没有投射物 C++ 系统：枪是射线命中，手雷是纯蓝图
