@@ -15,6 +15,7 @@
 | id | 日期 | 标题 | domains | status |
 |---|---|---|---|---|
 | MEM-20261130-03 | 2026-11-30 | UE 编译命令从 Target.cs 推导并实跑验证 | ue-dev | active |
+| MEM-20261130-05 | 2026-11-30 | 长报告子代理用后台派发或写文件，防截断 | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
@@ -22,6 +23,7 @@
 |---|---|---|---|---|
 | MEM-20261130-01 | 2026-11-30 | DSH 上的 harness 落位：~/.agents 单源，靠原生扫描 | general | active |
 | MEM-20261130-02 | 2026-11-30 | 路由表定为四型，domains 与分型同名 | general | active |
+| MEM-20261130-04 | 2026-11-30 | Lyra 没有投射物 C++ 系统：枪是射线命中，手雷是纯蓝图 | tech-analysis | active |
 
 ## preferences（协作偏好）
 
