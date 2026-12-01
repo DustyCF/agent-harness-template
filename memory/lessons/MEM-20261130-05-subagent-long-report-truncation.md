@@ -6,7 +6,8 @@ task-context: 前台 use_agent 派 code-scout 做大范围源码梳理，报告�
 date: 2026-11-30
 status: active
 keywords: 子代理, subagent, use_agent, ask_agent, 截断, truncated, 报告丢失, background, 后台派发, 追问
-effectiveness: []
+effectiveness:
+  - {date: 2026-12-01, task: harness 原理讲解与子代理分派判据落地, verdict: unused, note: "被引用为派子代理的成本项支撑分析，本会话未派子代理，操作建议未被验证"}
 ---
 
 # 预计报告很长的子代理任务要用后台派发，或者让子代理把报告写进文件

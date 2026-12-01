@@ -17,6 +17,8 @@
 | MEM-20261130-03 | 2026-11-30 | UE 编译命令从 Target.cs 推导并实跑验证 | ue-dev | active |
 | MEM-20261130-05 | 2026-11-30 | 长报告子代理用后台派发或写文件，防截断 | general | active |
 | MEM-20261130-06 | 2026-11-30 | GE 自带 Stacking Overflow 能实现"第 N 次命中触发"，先查源码再判断要不要写组件 | ue-dev | active |
+| MEM-20261201-02 | 2026-12-01 | 规范里的条件句要当场核实条件，别当成「不适用」跳过 | general | active |
+| MEM-20261201-03 | 2026-12-01 | 判据要从角色全集反推，不能从某个结构化字段反推 | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 

@@ -6,7 +6,8 @@ task-context: 本地化 harness-router 的路由表，替换模板占位符
 date: 2026-11-30
 status: active
 keywords: 路由表, routing table, 任务分型, domains 词表, 四型, moba-design, ue-dev, tech-analysis, general, subagents
-effectiveness: []
+effectiveness:
+  - {date: 2026-12-01, task: harness 原理讲解与子代理分派判据落地, verdict: helpful, note: "subagents 字段是负向证据（本类优先派谁），不等于候选全集；据字段反推判据漏掉字段外的 openspec-writer，见 MEM-20261201-01"}
 ---
 
 # 路由表定为四型，domains 与分型同名，跨型经验归 general
