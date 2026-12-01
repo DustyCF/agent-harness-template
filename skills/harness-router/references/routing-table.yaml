@@ -26,7 +26,7 @@ ue-dev:
   memory-domains: [ue-dev, general]
   skills: []
   exclusions: [design-methodology]
-  subagents: [cpp-sharp, code-scout]   # 写码派 cpp-sharp；先查现有实现派 code-scout
+  subagents: [cpp-sharp, code-scout, openspec-writer]   # 写码派 cpp-sharp；先查现有实现派 code-scout；立契约派 openspec-writer（仅新能力/破坏性变更/架构或行为性变更）
   # 无 execution-blueprint：按「改代码 → 编译 → 定向验证」走，编译命令见项目级 AGENTS.md
   # 属新能力 / 破坏性变更时：先 openspec-propose，评审通过再 openspec-apply-change
 
