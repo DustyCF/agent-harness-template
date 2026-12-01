@@ -28,9 +28,10 @@
 | MEM-20261130-02 | 2026-11-30 | 路由表定为四型，domains 与分型同名 | general | active |
 | MEM-20261130-04 | 2026-11-30 | Lyra 没有投射物 C++ 系统：枪是射线命中，手雷是纯蓝图 | tech-analysis | active |
 | MEM-20261201-01 | 2026-12-01 | MOBA_Demo 是 dedicated server 架构，设计与验证一律按专用服务器 | ue-dev, moba-design | active |
+| MEM-20261201-04 | 2026-12-01 | 死亡时 GE 按归属和来源清理，不按 AssetTags 白名单 | ue-dev, moba-design | active |
 
 ## preferences（协作偏好）
 
 | id | 日期 | 标题 | domains | status |
 |---|---|---|---|---|
-| （空） | | | | |
+| MEM-20261201-05 | 2026-12-01 | C++ 写工具、C# 写流程、蓝图只配变量；GameMode 只管游戏规则 | ue-dev | active |

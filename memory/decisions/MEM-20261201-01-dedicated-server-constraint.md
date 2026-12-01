@@ -6,7 +6,8 @@ task-context: MOBA_Demo 死亡与复活功能 1.0 的 openspec-explore 探索
 date: 2026-12-01
 status: active
 keywords: 专用服务器, dedicated server, 联机, 网络, 服务端权威, server authority, Server RPC, 复制, replication, PIE, Play As Client, 监听服务器, listen server, 调试命令, 弱网, MOBA_Demo
-effectiveness: []
+effectiveness:
+  - {date: 2026-12-01, task: add-death-and-respawn 清理方案修订, verdict: helpful, note: 约束清理只在服务器、验收看服务端日志}
 ---
 
 # MOBA_Demo 是 dedicated server 架构，设计与验证一律按专用服务器
