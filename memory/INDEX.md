@@ -19,6 +19,7 @@
 | MEM-20261130-06 | 2026-11-30 | GE 自带 Stacking Overflow 能实现"第 N 次命中触发"，先查源码再判断要不要写组件 | ue-dev | active |
 | MEM-20261201-02 | 2026-12-01 | 规范里的条件句要当场核实条件，别当成「不适用」跳过 | general | active |
 | MEM-20261201-03 | 2026-12-01 | 判据要从角色全集反推，不能从某个结构化字段反推 | general | active |
+| MEM-20261209-02 | 2026-12-09 | 卡片里的文档指针要能验证，转述卡片前先重读原文 | general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
@@ -26,7 +27,8 @@
 |---|---|---|---|---|
 | MEM-20261130-01 | 2026-11-30 | DSH 上的 harness 落位：~/.agents 单源，靠原生扫描 | general | active |
 | MEM-20261130-02 | 2026-11-30 | 路由表定为四型，domains 与分型同名 | general | active |
-| MEM-20261130-04 | 2026-11-30 | Lyra 没有投射物 C++ 系统：枪是射线命中，手雷是纯蓝图 | tech-analysis | active |
+| MEM-20261130-04 | 2026-11-30 | Lyra 没有投射物 C++ 系统：枪是射线命中，手雷是纯蓝图 | tech-analysis | superseded-by:MEM-20261209-01 |
+| MEM-20261209-01 | 2026-12-09 | Lyra 射击是客户端 hitscan、C++ 无投射物、伤害 GE 在蓝图侧 | tech-analysis | active |
 | MEM-20261201-01 | 2026-12-01 | MOBA_Demo 是 dedicated server 架构，设计与验证一律按专用服务器 | ue-dev, moba-design | active |
 | MEM-20261201-04 | 2026-12-01 | 死亡时 GE 按归属和来源清理，不按 AssetTags 白名单 | ue-dev, moba-design | active |
 

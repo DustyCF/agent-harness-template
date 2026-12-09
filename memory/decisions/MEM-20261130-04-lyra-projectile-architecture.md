@@ -4,13 +4,16 @@ type: decision
 domains: [tech-analysis]
 task-context: 分析 Lyra（UE5.7 LyraStarterGame）的投射物系统，产出 Docs/技能系统/Lyra投射物系统分析.md
 date: 2026-11-30
-status: active
+status: superseded-by:MEM-20261209-01
 keywords: Lyra, 投射物, 子弹, 手雷, projectile, hitscan, 射线命中, grenade, ProjectileMovement, LyraDamageExecution, RangedWeapon, 伤害计算
 effectiveness:
   - {date: 2026-11-30, task: GE 组件选型文档, verdict: unused, note: 分析 GE 组件时被路由命中但与投射物无关，未使用}
+  - {date: 2026-12-09, task: 重做 Lyra 射击/投射物 C++ 分析, verdict: helpful, note: 结论方向对且省了重检索；但指向文档已不存在、C++ 止于蓝图事件这层边界未写清，已由 MEM-20261209-01 取代}
 ---
 
 # Lyra 没有投射物 C++ 系统：枪是射线命中，手雷是纯蓝图
+
+> **已被 MEM-20261209-01 取代**：文档指针失效（`Lyra投射物系统分析.md` 已不存在），并补上了「C++ 链路止于蓝图事件」的边界。以下保留原文。
 
 ## 情境
 用户要参考 Lyra 的投射物做法。完整分析见 MOBA_Demo/Docs/技能系统/Lyra投射物系统分析.md。
