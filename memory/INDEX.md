@@ -21,6 +21,7 @@
 | MEM-20261201-03 | 2026-12-01 | 判据要从角色全集反推，不能从某个结构化字段反推 | general | active |
 | MEM-20261209-02 | 2026-12-09 | 卡片里的文档指针要能验证，转述卡片前先重读原文 | general | active |
 | MEM-20261226-01 | 2026-12-26 | Mermaid 图默认竖排 TB 并显式放大，横排会被压小 | general | active |
+| MEM-20261227-01 | 2026-12-27 | 动验收/测试方案前先查环境约束记忆卡，别按 PIE 默认 Listen Server 写 | ue-dev, general | active |
 
 ## decisions（决策记录——含 checkpoint 卡）
 
