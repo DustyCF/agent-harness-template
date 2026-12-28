@@ -17,7 +17,7 @@ add-gunner-grenade-skill 重排第 6 组验收任务时，我没有先走 harnes
 
 ## 结论
 - 改验收任务 / 测试步骤 / PIE 调试流程也是实质性任务，动笔前先走 harness-router 查环境约束卡；"只改文档"不是跳过检索的理由。
-- MOBA_Demo 的默认验收形态是专用服务器 + 客户端（至少两个，Play As Client），全程常驻 50-100ms 延迟，服务端日志看专用服务器日志窗口；不要写成 Listen Server、主机玩家或单机。
+- MOBA_Demo 的默认验收形态是专用服务器 + 客户端（至少两个，Play As Client），全程常驻 50-100ms 延迟，服务端日志看服务器世界输出（独立进程看专用服务器日志窗口/`PIEServer.log`，单进程看主日志的 `[EFFECT]`/`[Damage]` 行；进程形态见 MEM-20261228-01）；不要写成 Listen Server、主机玩家或单机。
 - 任务清单里的环境约定要在开头统一写一次，并让 spec / proposal / design 的验证口径同步，避免只改 tasks 留矛盾。
 
 ## 如何应用

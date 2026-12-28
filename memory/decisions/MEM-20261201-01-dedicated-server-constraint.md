@@ -4,11 +4,12 @@ type: decision
 domains: [ue-dev, moba-design]
 task-context: MOBA_Demo 死亡与复活功能 1.0 的 openspec-explore 探索；2026-12-26 用户补充测试环境与延迟约束
 date: 2026-12-01
-status: active
+status: superseded-by:MEM-20261228-01
 keywords: 专用服务器, dedicated server, 联机, 网络, 服务端权威, server authority, Server RPC, 复制, replication, PIE, Play As Client, 监听服务器, listen server, 单机, standalone, 调试命令, 弱网, 延迟, 50-100ms, Network Emulation, 网络模拟, MOBA_Demo
 effectiveness:
   - {date: 2026-12-01, task: add-death-and-respawn 清理方案修订, verdict: helpful, note: 约束清理只在服务器、验收看服务端日志}
   - {date: 2026-12-27, task: add-gunner-grenade-skill 第 6 组验收重排, verdict: helpful, note: 用户提醒后重读；按卡改为专用服务器 + 客户端并常驻 50-100ms，补看服务端日志窗口}
+  - {date: 2026-12-28, task: add-gunner-grenade-skill 6.1 验收与单进程日志, verdict: helpful, note: 约束仍成立；进程形态与日志窗口按新卡放宽}
 ---
 
 # MOBA_Demo 测试固定用 dedicated server + 客户端并常驻 50-100ms 延迟，暂不考虑单机和 listen server
